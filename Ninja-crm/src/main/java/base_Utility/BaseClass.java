@@ -52,7 +52,18 @@ public class BaseClass {
 	public void openBro() throws IOException {
 		FileUtility fUtil = new FileUtility();
 		String BROWSER = fUtil.getDataFromPropertiesFile("browser");
-
+		
+//		ChromeOptions settings=new ChromeOptions();
+//		
+//		// Set Chrome Preferences
+//        Map<String, Object> prefs = new HashMap<>();
+//        prefs.put("credentials_enable_service", false);
+//        prefs.put("profile.password_manager_enabled", false);
+//        
+//        // This one disables the "Change your password" leak-detection popup
+//        prefs.put("profile.password_manager_leak_detection", false);
+//        settings.setExperimentalOption("prefs", prefs);
+		
 		if (BROWSER.equalsIgnoreCase("chrome")) {
 			driver = new ChromeDriver();
 		} else if (BROWSER.equalsIgnoreCase("edge")) {
@@ -63,11 +74,13 @@ public class BaseClass {
 		} else {
 			driver = new ChromeDriver();
 		}
-
+		
 		sdriver = driver;
+		
 
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+		
 	}
 
 	@BeforeMethod
@@ -84,9 +97,10 @@ public class BaseClass {
 	@AfterMethod
 	public void logout() {
 		HomePage hp = new HomePage(driver);
+		
 		WebElement userIcon = hp.getUserIcon();
-
 		WebDriverUtility wdUtil = new WebDriverUtility(driver);
+		
 		wdUtil.hover(userIcon);
 
 		hp.getLogOut().click();

@@ -11,31 +11,32 @@ public class CampaignsPage {
 		PageFactory.initElements(driver, this);
 	}
 
-	@FindBy(linkText = "Create Campaign")
-	private WebElement createCampaign;
+	@FindBy(xpath = "//button[@class=\"btn btn-info\"]")
+	private WebElement createCampaignBtn;
 
-	public WebElement getCreateCampaign() {
-		return createCampaign;
+	public WebElement getCreateCampaignBtn() {
+		return createCampaignBtn;
 	}
 
 	@FindBy(name = "campaignName")
-	private WebElement campaignName;
+	private WebElement campaignNameField;
 
-	public WebElement getCampaignName() {
-		return campaignName;
+	public WebElement getCampaignNameField() {
+		return campaignNameField;
 	}
 
 	@FindBy(name = "targetSize")
-	private WebElement targetSize;
+	private WebElement targetSizeField;
 
-	public WebElement getTargetSize() {
-		return targetSize;
+	public WebElement getTargetSizeField() {
+		return targetSizeField;
 	}
 
-	@FindBy(name = "Create Campaign")
-	private WebElement createCampaignButton;
+	@FindBy(xpath = "//button[@type='submit']")
+	private WebElement createCampaignBtn2;
 
 	public WebElement getCreateCampaignButton() {
-		return createCampaignButton;
+		return createCampaignBtn2;
 	}
+	
 }

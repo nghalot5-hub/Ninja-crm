@@ -83,21 +83,20 @@ public class HomePage {
 	public WebElement getInvoices() {
 		return invoices;
 	}
-	
-	@FindBy(css="svg[data-icon=\"user\"]")
+
+	@FindBy(css = "svg[data-icon=\"user\"]")
 	private WebElement userIcon;
+
 	public WebElement getUserIcon() {
 		return userIcon;
 	}
-	
-	//sign out
-	@FindBy(linkText="Logout ")
+
+	// sign out
+	@FindBy(xpath = "//div[@class='dropdown-item logout']")
 	private WebElement logOut;
-	
+
 	public WebElement getLogOut() {
 		return logOut;
 	}
-
-	
 
 }

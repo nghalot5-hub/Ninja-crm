@@ -3,17 +3,17 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="campaigns.CampaignsTest">
+      <class name="products.ProductsTest">
         <methods>
           <include name="repBackup"/>
           <include name="login"/>
           <include name="repConfig"/>
+          <include name="createProductsTest"/>
           <include name="closeBro"/>
-          <include name="createCampaignsTest"/>
           <include name="logout"/>
           <include name="openBro"/>
         </methods>
-      </class> <!-- campaigns.CampaignsTest -->
+      </class> <!-- products.ProductsTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

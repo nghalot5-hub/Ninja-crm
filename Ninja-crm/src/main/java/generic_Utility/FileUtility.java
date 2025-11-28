@@ -28,5 +28,17 @@ public class FileUtility {
 		Cell cell = row.getCell(cellNum);
 		String value = cell.getStringCellValue();
 		return value;
+		
+	}
+	
+	public int getNumericDataFromExcelFile(String sheetName, int rowNum, int cellNum) throws EncryptedDocumentException, IOException {
+		FileInputStream fisExcel = new FileInputStream("./src/test/resources/testScriptData.xlsx");
+		Workbook wb = WorkbookFactory.create(fisExcel);
+		Sheet sh = wb.getSheet(sheetName);
+		Row row = sh.getRow(rowNum);
+		Cell cell = row.getCell(cellNum);
+		int value1 = (int) cell.getNumericCellValue();
+		return value1;
+		
 	}
 }
